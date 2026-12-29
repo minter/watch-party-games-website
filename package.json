@@ -20,5 +20,12 @@
   "allowScripts": {
     "fsevents@2.3.3": true,
     "esbuild@0.28.1": true
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.0"
+    }
   }
 }
