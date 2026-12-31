@@ -3,6 +3,8 @@ export interface Module {
   name: string;
   icon: string;
   tagline: string;
+  /** Search result description: says what it is, about 110-155 characters. */
+  metaDescription: string;
   description: string;
   howItWorks: string;
   highlights: string[];
@@ -14,6 +16,8 @@ export const modules: Module[] = [
     name: "Starting Lineup",
     icon: "\u{1F465}",
     tagline: "Dramatic spotlight reveals for your starting six",
+    metaDescription:
+      "Introduce your hockey team's starting six on the big screen with spotlight player reveals, headshots, and an animated formation.",
     description:
       "Introduce your starting lineup with theatrical spotlight reveals and a hockey formation display. Each player gets a full-screen spotlight with their headshot and name, then shrinks and flies into position on a 3F-2D-1G formation. It builds anticipation and helps fans connect faces to jersey numbers.",
     howItWorks:
@@ -32,6 +36,8 @@ export const modules: Module[] = [
     name: "Game Flow",
     icon: "\u{1F4CA}",
     tagline: "Live NHL stats that tell the story behind the game",
+    metaDescription:
+      "Live NHL stats for the big screen at your watch party: hits, shot maps, faceoffs, momentum, and more, refreshed every 12 seconds.",
     description:
       "A rotating dashboard of storytelling cards that surface the stats TV doesn't show: hit leaders, faceoff zone control, shot heat maps, momentum swings, high-danger chances, and more. Cards auto-rotate and refresh with live data every 12 seconds.",
     howItWorks:
@@ -50,6 +56,8 @@ export const modules: Module[] = [
     name: "Announcement",
     icon: "\u{1F4E2}",
     tagline: "Send messages, images, and QR codes to the big screen",
+    metaDescription:
+      "Put messages, images, and QR codes on the big screen at your watch party in seconds, with quick templates for common announcements.",
     description:
       "Push important information to the display instantly: free-form text, uploaded images, or auto-generated QR codes. Quick templates cover common situations like parking notices, weather updates, intermission info, and closing thank-yous so you can get a message up in seconds.",
     howItWorks:
@@ -68,6 +76,8 @@ export const modules: Module[] = [
     name: "Slideshow",
     icon: "\u{1F5BC}️",
     tagline: "Your pre-game loop on the big screen",
+    metaDescription:
+      "Build a looping big-screen slideshow for your watch party with sponsor messages, event info, photos, and QR codes for Wi-Fi or menus.",
     description:
       "Build a looping deck of promotional and event slides for arrival, pre-game, and breaks: sponsor messages, Wi-Fi and menu QR codes, event info, and your branded home screen. Each party keeps its own deck, so every event can have its own loop.",
     howItWorks:
@@ -86,6 +96,8 @@ export const modules: Module[] = [
     name: "Team Win",
     icon: "\u{1F3C6}",
     tagline: "Victory celebration on the big screen",
+    metaDescription:
+      "Celebrate a home-team win on the big screen with the final score, top performers, Three Stars, team colors, and confetti.",
     description:
       "When the home team wins, put up a celebration that tells the story of the night. A looping three-part show reveals the final score with a big 'WIN!' flourish, highlights the top scorer, shots, and winning goalie, then honors the Three Stars of the Game, all in your team colors with confetti falling throughout.",
     howItWorks:

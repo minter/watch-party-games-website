@@ -28,8 +28,8 @@ Marketing/landing page for the Watch Party Games product at **watchparty.app**.
 
 ## What's Left
 
-- [ ] Improve social proof section (specific stats, testimonials)
-- [ ] Add real screenshots/mockups of the product
+- [ ] Add a testimonial to the social proof section
+- [ ] Add screenshots for Lucky Puck, Face Mash, Pick 'Em, Puck Stacking and Raffle
 - [ ] Refine copy across all pages
 
 ## About the Product
