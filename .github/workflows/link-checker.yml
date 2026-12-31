@@ -24,5 +24,6 @@ jobs:
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --root-dir ${{ github.workspace }}/dist ./dist
+          # The contact endpoint rejects anything but a verified form post (403).
+          args: --no-progress --root-dir ${{ github.workspace }}/dist --exclude 'doserverless\.co/.*/watchparty-contact' ./dist
           fail: true
