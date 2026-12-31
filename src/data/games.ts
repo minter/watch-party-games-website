@@ -8,7 +8,7 @@ export interface Game {
   highlights: string[];
   playerCount: string;
   duration: string;
-  category: "trivia" | "competition" | "physical" | "social" | "utility";
+  category: "trivia" | "competition" | "physical" | "social" | "giveaway" | "play-along";
 }
 
 export const games: Game[] = [
@@ -31,7 +31,7 @@ export const games: Game[] = [
     ],
     playerCount: "One fan per rostered skater",
     duration: "Variable",
-    category: "utility",
+    category: "giveaway",
   },
   {
     slug: "crowd-trivia",
@@ -177,7 +177,7 @@ export const games: Game[] = [
     ],
     playerCount: "Unlimited",
     duration: "Full event",
-    category: "utility",
+    category: "play-along",
   },
   {
     slug: "pick-em",
@@ -198,7 +198,7 @@ export const games: Game[] = [
     ],
     playerCount: "Unlimited",
     duration: "Full game",
-    category: "utility",
+    category: "play-along",
   },
   {
     slug: "puck-stacking",
@@ -280,7 +280,7 @@ export const games: Game[] = [
     ],
     playerCount: "Unlimited (ticket holders)",
     duration: "Variable",
-    category: "utility",
+    category: "giveaway",
   },
   {
     slug: "cup-stacking",

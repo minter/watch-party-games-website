@@ -34,7 +34,7 @@ src/
 │   ├── FeatureItem.astro # Feature list item
 │   └── StepCard.astro    # How-it-works step
 ├── data/             # Shared data files
-│   ├── games.ts          # 14 games with full marketing content
+│   ├── games.ts          # 15 games with full marketing content
 │   ├── modules.ts        # 5 event tools
 │   └── faq.ts            # FAQ questions and answers
 ├── layouts/
@@ -43,6 +43,7 @@ src/
 │   ├── index.astro       # Landing page
 │   ├── faq.astro         # FAQ page
 │   ├── thanks.astro      # Contact form confirmation
+│   ├── 404.astro         # Not-found page
 │   ├── games/[slug].astro    # Dynamic game detail pages
 │   └── modules/[slug].astro  # Dynamic module detail pages
 └── styles/

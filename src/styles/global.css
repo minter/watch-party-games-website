@@ -9,7 +9,7 @@
   --color-surface-overlay: #1e1e2e;
   --color-text-primary: #f0f0f5;
   --color-text-secondary: #9090a0;
-  --color-text-muted: #606070;
+  --color-text-muted: #858595;
   --font-display: "Inter", system-ui, sans-serif;
 }
 
@@ -24,6 +24,20 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {
