@@ -6,8 +6,17 @@ import StepCard from "../components/StepCard.astro";
 import ModuleCard from "../components/ModuleCard.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import { Image } from "astro:assets";
+import controlShot from "../assets/screenshots/control-window.webp";
+import displayShot from "../assets/screenshots/family-faceoff.webp";
 import { games } from "../data/games";
 import { modules } from "../data/modules";
+
+const stats = [
+  { value: "200–300", label: "fans at a typical event" },
+  { value: "~12", label: "events per season" },
+  { value: String(games.length), label: "games ready to run" },
+];
 ---
 
 <Layout>
@@ -68,75 +77,27 @@ import { modules } from "../data/modules";
       <div
         class="relative rounded-2xl border border-white/5 bg-surface-raised p-4 sm:p-8"
       >
-        <div class="grid gap-4 sm:grid-cols-2">
-          <!-- Control window mock -->
-          <div class="rounded-xl border border-white/10 bg-surface p-4">
-            <div class="mb-3 flex items-center gap-2">
-              <div class="flex gap-1.5">
-                <div class="h-3 w-3 rounded-full bg-red-500/60"></div>
-                <div class="h-3 w-3 rounded-full bg-yellow-500/60"></div>
-                <div class="h-3 w-3 rounded-full bg-green-500/60"></div>
-              </div>
-              <span class="text-xs text-text-muted">Control Window</span>
-            </div>
-            <div class="space-y-2">
-              <div class="flex gap-2">
-                <div class="w-1/4 space-y-2 rounded-lg bg-surface-overlay p-3">
-                  <div class="h-2 w-full rounded bg-red-brand/30"></div>
-                  <div class="h-2 w-3/4 rounded bg-white/5"></div>
-                  <div class="h-2 w-full rounded bg-white/5"></div>
-                  <div class="h-2 w-5/6 rounded bg-white/5"></div>
-                  <div class="h-2 w-full rounded bg-white/5"></div>
-                  <div class="h-2 w-2/3 rounded bg-white/5"></div>
-                </div>
-                <div class="flex-1 space-y-3 rounded-lg bg-surface-overlay p-3">
-                  <div class="h-3 w-1/2 rounded bg-white/10"></div>
-                  <div class="grid grid-cols-3 gap-2">
-                    <div class="h-8 rounded bg-red-brand/20"></div>
-                    <div class="h-8 rounded bg-white/5"></div>
-                    <div class="h-8 rounded bg-white/5"></div>
-                  </div>
-                  <div class="h-20 rounded bg-white/5"></div>
-                  <div class="flex gap-2">
-                    <div class="h-8 flex-1 rounded bg-green-500/20"></div>
-                    <div class="h-8 flex-1 rounded bg-white/5"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Display window mock -->
-          <div class="rounded-xl border border-white/10 bg-surface p-4">
-            <div class="mb-3 flex items-center gap-2">
-              <div class="flex gap-1.5">
-                <div class="h-3 w-3 rounded-full bg-red-500/60"></div>
-                <div class="h-3 w-3 rounded-full bg-yellow-500/60"></div>
-                <div class="h-3 w-3 rounded-full bg-green-500/60"></div>
-              </div>
-              <span class="text-xs text-text-muted"
-                >Display Window (TV / Projector)</span
-              >
-            </div>
-            <div
-              class="flex flex-col items-center justify-center rounded-lg bg-gradient-to-b from-surface-overlay to-surface p-6 text-center min-h-[180px]"
-            >
-              <div class="mb-3 text-4xl">🏒</div>
-              <div class="text-2xl font-bold text-text-primary">
-                LUCKY PUCK
-              </div>
-              <div class="mt-2 text-sm text-text-secondary">
-                Drawing winner...
-              </div>
-              <div
-                class="mt-4 h-2 w-3/4 overflow-hidden rounded-full bg-white/10"
-              >
-                <div
-                  class="h-full w-2/3 rounded-full bg-gradient-to-r from-red-brand to-red-brand-light animate-pulse"
-                >
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="grid gap-6 md:grid-cols-2">
+          <figure>
+            <Image
+              src={controlShot}
+              alt="Control window on the laptop, with a list of games and buttons to reveal answers and add strikes in Family Faceoff"
+              widths={[480, 720, 1080]}
+              sizes="(min-width: 1152px) 508px, (min-width: 768px) 45vw, calc(100vw - 80px)"
+              class="h-auto w-full rounded-xl border border-white/10"
+            />
+            <figcaption class="mt-3 text-center text-sm text-text-secondary">Your laptop</figcaption>
+          </figure>
+          <figure>
+            <Image
+              src={displayShot}
+              alt="Display window on the TV, showing the same Family Faceoff round with three of five answers revealed"
+              widths={[480, 720, 1080]}
+              sizes="(min-width: 1152px) 508px, (min-width: 768px) 45vw, calc(100vw - 80px)"
+              class="h-auto w-full rounded-xl border border-white/10"
+            />
+            <figcaption class="mt-3 text-center text-sm text-text-secondary">The big screen</figcaption>
+          </figure>
         </div>
         <p class="mt-4 text-center text-sm text-text-muted">
           You control the games from your laptop. Fans see the action on the
@@ -271,17 +232,25 @@ import { modules } from "../data/modules";
 
   <!-- Social proof -->
   <section class="py-16 sm:py-24">
-    <div class="mx-auto max-w-3xl px-6 text-center">
+    <div class="mx-auto max-w-4xl px-6 text-center">
       <div
         class="rounded-2xl border border-white/5 bg-surface-raised p-8 sm:p-12"
       >
-        <p class="text-lg leading-relaxed text-text-secondary sm:text-xl">
-          Battle-tested at NHL watch parties with hundreds of fans per event
-          across a full season. Built by people who actually run the show.
+        <h2 class="text-2xl font-bold sm:text-3xl">
+          Built and tested at Carolina Hurricanes watch parties
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-text-secondary">
+          Every game has to work in a loud room, in front of a real crowd. It's
+          built by people who actually run the show.
         </p>
-        <div class="mt-6 text-sm text-text-muted">
-          Designed for arena entertainment teams
-        </div>
+        <dl class="mt-10 grid gap-8 sm:grid-cols-3">
+          {stats.map((stat) => (
+            <div class="flex flex-col-reverse gap-1">
+              <dt class="text-sm text-text-secondary">{stat.label}</dt>
+              <dd class="text-4xl font-bold text-text-primary">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   </section>
@@ -365,7 +334,32 @@ import { modules } from "../data/modules";
           </button>
         </div>
       </form>
-      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      <script is:inline>
+        // Turnstile downloads over 1 MB, so load it only as the form gets close.
+        (() => {
+          const contact = document.getElementById("contact");
+          let loaded = false;
+          const load = () => {
+            if (loaded) return;
+            loaded = true;
+            const script = document.createElement("script");
+            script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+            script.async = true;
+            document.head.append(script);
+          };
+          if (!("IntersectionObserver" in window)) return load();
+          const observer = new IntersectionObserver(
+            (entries) => {
+              if (!entries.some((entry) => entry.isIntersecting)) return;
+              observer.disconnect();
+              load();
+            },
+            { rootMargin: "800px 0px" },
+          );
+          observer.observe(contact);
+          contact.addEventListener("focusin", load, { once: true });
+        })();
+      </script>
 
       <p class="mt-6 text-center text-sm text-text-muted">
         Or email us directly at{" "}

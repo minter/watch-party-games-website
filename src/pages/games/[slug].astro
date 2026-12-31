@@ -2,8 +2,14 @@
 import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
+import { Image } from "astro:assets";
 import { games, getGameBySlug } from "../../data/games";
-import type { GetStaticPaths } from "astro";
+import type { GetStaticPaths, ImageMetadata } from "astro";
+
+const screenshots = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/screenshots/*.webp",
+  { eager: true },
+);
 
 export const getStaticPaths: GetStaticPaths = () => {
   return games.map((game) => ({
@@ -13,6 +19,8 @@ export const getStaticPaths: GetStaticPaths = () => {
 
 const { slug } = Astro.params;
 const game = getGameBySlug(slug as string)!;
+const screenshot =
+  screenshots[`../../assets/screenshots/${game.slug}.webp`]?.default;
 
 const currentIndex = games.findIndex((g) => g.slug === slug);
 const prevGame = currentIndex > 0 ? games[currentIndex - 1] : null;
@@ -40,7 +48,7 @@ const categoryColors: Record<string, string> = {
 
 <Layout
   title={`${game.name} — Watch Party Games`}
-  description={game.tagline}
+  description={game.metaDescription}
 >
   <Nav />
 
@@ -74,6 +82,17 @@ const categoryColors: Record<string, string> = {
           </div>
         </div>
       </div>
+
+      {screenshot && game.screenshotAlt && (
+        <Image
+          src={screenshot}
+          alt={game.screenshotAlt}
+          widths={[480, 832, 1280]}
+          sizes="(min-width: 896px) 848px, calc(100vw - 48px)"
+          loading="eager"
+          class="mb-12 h-auto w-full rounded-2xl border border-white/10"
+        />
+      )}
 
       <!-- Quick stats -->
       <div

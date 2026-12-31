@@ -3,11 +3,15 @@ export interface Game {
   name: string;
   icon: string;
   tagline: string;
+  /** Search result description: says what it is, about 110-155 characters. */
+  metaDescription: string;
   description: string;
   howItWorks: string;
   highlights: string[];
   playerCount: string;
   duration: string;
+  /** Alt text for src/assets/screenshots/<slug>.webp, when there is one. */
+  screenshotAlt?: string;
   category: "trivia" | "competition" | "physical" | "social" | "giveaway" | "play-along";
 }
 
@@ -17,6 +21,8 @@ export const games: Game[] = [
     name: "Lucky Puck",
     icon: "\u{1F3D2}",
     tagline: "The ultimate fan giveaway moment",
+    metaDescription:
+      "Lucky Puck is a first-goal giveaway for hockey watch parties. Each fan draws a player from your roster, and if that player scores first, the fan wins.",
     description:
       "Fans buy a lucky puck and are randomly assigned a player from your roster. If their player scores the first goal, they win. Every draw spins through the roster with a dramatic big-screen player reveal that keeps the entire room on the edge of their seats.",
     howItWorks:
@@ -38,6 +44,8 @@ export const games: Game[] = [
     name: "Crowd Trivia",
     icon: "\u{1F9E0}",
     tagline: "The whole venue plays along on their phones",
+    metaDescription:
+      "Live crowd trivia for watch parties and arenas. Fans scan a QR code, answer on their phones, and race up a big-screen leaderboard.",
     description:
       "Kahoot-style live trivia where fans answer multiple-choice questions on their phones while the big screen shows the action. Fastest correct answers earn the most points, and a live leaderboard keeps the competition fierce.",
     howItWorks:
@@ -52,6 +60,8 @@ export const games: Game[] = [
     ],
     playerCount: "Unlimited",
     duration: "Varies by question count",
+    screenshotAlt:
+      'Crowd Trivia leaderboard on the big screen, showing the top five players and their scores',
     category: "trivia",
   },
   {
@@ -59,6 +69,8 @@ export const games: Game[] = [
     name: "Face Mash",
     icon: "\u{1F469}‍\u{1F9B0}",
     tagline: "Guess the mashed-up player headshots",
+    metaDescription:
+      "A hockey guessing game for watch parties. Two NHL player headshots are blended into one face, and teams compete to name both players.",
     description:
       "Two NHL player headshots are blended into one face (one player's eyes, nose, and mouth on the other's head), and teams compete to guess which players were combined. It's hilarious, surprisingly tricky, and always gets the crowd talking.",
     howItWorks:
@@ -80,6 +92,8 @@ export const games: Game[] = [
     name: "Family Faceoff",
     icon: "\u{1F91C}",
     tagline: "Survey says... it's a crowd favorite",
+    metaDescription:
+      "A survey-style game show for watch parties. Two teams face off on the big screen with strikes, steals, and answers revealed one at a time.",
     description:
       "An authentic game-show experience with survey-style questions, a faceoff mechanic, strike system, and steal opportunities. Two teams go head-to-head in front of the crowd with professional animations and overlays on the big screen.",
     howItWorks:
@@ -94,6 +108,8 @@ export const games: Game[] = [
     ],
     playerCount: "2 teams",
     duration: "15-25 minutes",
+    screenshotAlt:
+      'Family Faceoff on the big screen, with two team scores, a survey question, and three of five answers revealed',
     category: "competition",
   },
   {
@@ -101,6 +117,8 @@ export const games: Game[] = [
     name: "Light the Lamp",
     icon: "\u{1F6A8}",
     tagline: "Stop the board, dodge the mascot",
+    metaDescription:
+      "A stop-the-board game show for watch parties. Contestants hit a giant STOP button to win points, spins, and prizes, and try to dodge the mascot.",
     description:
       "A stop-the-board game show for the big screen. Contestants take turns stopping a flashing 18-tile board to rack up points, extra spins, and small prizes, but landing on the mascot wipes out everything they've built in one of eleven animated scenes. Two hits and they're out, so every press is a gamble.",
     howItWorks:
@@ -115,6 +133,8 @@ export const games: Game[] = [
     ],
     playerCount: "3 contestants recommended",
     duration: "About 8 minutes",
+    screenshotAlt:
+      'Light the Lamp board on the big screen, with 18 tiles for points, spins, prizes, and the mascot around the current contestant\'s score',
     category: "competition",
   },
   {
@@ -122,6 +142,8 @@ export const games: Game[] = [
     name: "Pyramid",
     icon: "\u{1F53A}",
     tagline: "Fast-paced category guessing with AI-powered clues",
+    metaDescription:
+      "A fast-paced clue-giving game for watch parties. Partners race the clock to guess every item across six categories worth up to 100 points.",
     description:
       "Partners take turns guessing items from categories arranged in a pyramid formation. Higher categories are worth more points, and the clock is always ticking. Categories can even be AI-generated with your team's theme baked in.",
     howItWorks:
@@ -135,6 +157,8 @@ export const games: Game[] = [
     ],
     playerCount: "2 teams",
     duration: "15-20 minutes",
+    screenshotAlt:
+      'Pyramid on the big screen, with six categories arranged in a pyramid and three already completed',
     category: "competition",
   },
   {
@@ -142,6 +166,8 @@ export const games: Game[] = [
     name: "Question Quest",
     icon: "❓",
     tagline: "Classic trivia board with buzzers and big stakes",
+    metaDescription:
+      "A classic trivia board for watch parties and intermissions. Contestants buzz in, answer in question form, and play for escalating points.",
     description:
       "A trivia board with categories and escalating point values where contestants buzz in and must answer in question form. Wrong answers cost you points, and ties go to a sudden-death tiebreaker. Ideal for intermission entertainment.",
     howItWorks:
@@ -156,6 +182,8 @@ export const games: Game[] = [
     ],
     playerCount: "2+ contestants",
     duration: "8-10 minutes",
+    screenshotAlt:
+      'Question Quest board on the big screen, with four hockey categories and three contestants\' scores',
     category: "trivia",
   },
   {
@@ -163,6 +191,8 @@ export const games: Game[] = [
     name: "Bingo",
     icon: "\u{1F4CB}",
     tagline: "Runs in the background while the action happens",
+    metaDescription:
+      "Hockey bingo for watch parties, on printed cards or fans' phones. Mark off live game moments while your other games keep running.",
     description:
       "Event-based bingo that tracks real moments from the game: a player scores, a fight breaks out, the crowd does the wave. Play on printed PDF cards or on fans' phones, and the game runs in the background while you run other activities.",
     howItWorks:
@@ -177,6 +207,8 @@ export const games: Game[] = [
     ],
     playerCount: "Unlimited",
     duration: "Full event",
+    screenshotAlt:
+      'Bingo on the big screen, listing completed events such as "Home team scores" and "Puck hits the post"',
     category: "play-along",
   },
   {
@@ -184,6 +216,8 @@ export const games: Game[] = [
     name: "Pick 'Em",
     icon: "\u{1F52E}",
     tagline: "Pre-game predictions on paper or phones",
+    metaDescription:
+      "A hockey prediction game for watch parties. Fans make yes/no picks before puck drop, on paper or phones, and the best score wins.",
     description:
       "Fans make yes/no predictions about the game before puck drop, plus a tiebreaker. Play on auto-generated PDF sheets or on fans' phones, track results live during the game, and announce the winner at the end of the night.",
     howItWorks:
@@ -205,6 +239,8 @@ export const games: Game[] = [
     name: "Puck Stacking",
     icon: "\u{1F3C6}",
     tagline: "30 seconds. Stack as many as you can.",
+    metaDescription:
+      "A 30-second puck stacking contest for watch parties, with a big-screen countdown, a live leaderboard, and a confetti finish for the winner.",
     description:
       "Contestants race against a 30-second clock to stack as many pucks as possible. Scores go up on a live leaderboard with podium colors, and the crowd watches every wobble on the big screen.",
     howItWorks:
@@ -225,6 +261,8 @@ export const games: Game[] = [
     name: "Flip Cup Relay",
     icon: "\u{1F943}",
     tagline: "Team relay racing with big-screen celebrations",
+    metaDescription:
+      "Run a flip cup relay on the big screen. Teams race in a best-of series with a round timer, win tracking, and a confetti celebration.",
     description:
       "Teams race to flip cups in a best-of series. Each round is timed, and the first team to win the majority takes the trophy. Winner celebrations hit the big screen with confetti and team branding.",
     howItWorks:
@@ -238,6 +276,8 @@ export const games: Game[] = [
     ],
     playerCount: "2+ teams",
     duration: "5-15 minutes",
+    screenshotAlt:
+      'Flip Cup Relay on the big screen, with two teams tied at one win each going into round 3 of 3',
     category: "physical",
   },
   {
@@ -245,6 +285,8 @@ export const games: Game[] = [
     name: "Couples Connection",
     icon: "❤️",
     tagline: "How well do you really know your partner?",
+    metaDescription:
+      "A how-well-do-you-know-your-partner game for watch parties. Couples match answers for points while the crowd follows on the big screen.",
     description:
       "Couples answer questions about each other to find out who knows their partner best. One partner leaves the room while the other answers, then they come back and see if their answers match. Always produces laughs and surprises.",
     howItWorks:
@@ -259,6 +301,8 @@ export const games: Game[] = [
     ],
     playerCount: "2+ couples",
     duration: "15-25 minutes",
+    screenshotAlt:
+      'Couples Connection on the big screen, showing a round 3 question and the scores of three couples',
     category: "social",
   },
   {
@@ -266,6 +310,8 @@ export const games: Game[] = [
     name: "Raffle",
     icon: "\u{1F3AB}",
     tagline: "Digital raffle with dramatic reveals",
+    metaDescription:
+      "Digital raffle software for watch parties and fan events. Reveal winning ticket numbers on the big screen and track who claims a prize.",
     description:
       "A digital raffle system that reveals winning ticket numbers one at a time on the big screen. Track whether each winner claims their prize or is a no-show, with undo support, for clean giveaways.",
     howItWorks:
@@ -287,6 +333,8 @@ export const games: Game[] = [
     name: "Cup Stacking",
     icon: "\u{1F964}",
     tagline: "Beat the time or you're out",
+    metaDescription:
+      "A beat-the-clock cup stacking contest for watch parties. The big screen shows the time to beat, and slower contestants are eliminated.",
     description:
       "Contestants race to move the green cup from the top of the stack to the bottom and back. It's a beat-the-time challenge: the big screen shows the time to beat, and anyone who can't top it is eliminated.",
     howItWorks:
@@ -301,6 +349,8 @@ export const games: Game[] = [
     ],
     playerCount: "2+ contestants (sequential)",
     duration: "Variable",
+    screenshotAlt:
+      'Cup Stacking on the big screen, with a contestant\'s timer and a "Time to beat" banner',
     category: "physical",
   },
   {
@@ -308,6 +358,8 @@ export const games: Game[] = [
     name: "Test of Strength",
     icon: "\u{1F4AA}",
     tagline: "Last one standing wins",
+    metaDescription:
+      "A last-one-standing endurance contest for watch parties. Contestants hold a bucket while a big-screen timer counts down to each added beer.",
     description:
       "An endurance challenge where contestants hold buckets as beers are added at regular intervals. The big screen counts down to each addition with dramatic full-screen overlays. The last person still holding their bucket wins.",
     howItWorks:
@@ -321,6 +373,8 @@ export const games: Game[] = [
     ],
     playerCount: "2+ contestants",
     duration: "5-15 minutes",
+    screenshotAlt:
+      'Test of Strength on the big screen, with the elapsed time, a countdown to the next beer, and three contestants still holding',
     category: "physical",
   },
 ];
