@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Page Not Found — Watch Party Games"
+  description="We couldn't find that page."
+  noindex
+>
+  <Nav />
+
+  <main class="flex min-h-[70vh] items-center justify-center pt-20">
+    <div class="mx-auto max-w-lg px-6 text-center">
+      <div class="mb-6 text-6xl">🥅</div>
+      <h1 class="mb-4 text-3xl font-bold sm:text-4xl">Wide of the net</h1>
+      <p class="mb-8 text-lg text-text-secondary">
+        We couldn't find that page. It may have moved, or the link may be wrong.
+      </p>
+      <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a
+          href="/"
+          class="inline-flex items-center rounded-xl bg-red-brand px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-red-brand-dark"
+        >
+          Back to home
+        </a>
+        <a
+          href="/#games"
+          class="inline-flex items-center rounded-xl border border-white/10 px-6 py-3 text-base font-medium text-text-secondary transition-colors hover:border-white/20 hover:text-text-primary"
+        >
+          See the games
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

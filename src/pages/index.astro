@@ -13,6 +13,7 @@ import { modules } from "../data/modules";
 <Layout>
   <Nav />
 
+  <main>
   <!-- Hero -->
   <section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-32">
     <!-- Background glow -->
@@ -32,7 +33,7 @@ import { modules } from "../data/modules";
       <h1
         class="mx-auto max-w-4xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl"
       >
-        Turn every watch party into an
+        Turn every watch party into an{" "}
         <span
           class="bg-gradient-to-r from-red-brand to-red-brand-light bg-clip-text text-transparent"
           >unforgettable experience</span
@@ -42,7 +43,7 @@ import { modules } from "../data/modules";
       <p
         class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary sm:text-xl"
       >
-        14+ interactive games built for NHL arenas and fan events. One app,
+        {games.length} interactive games built for NHL arenas and fan events. One app,
         two screens, hundreds of engaged fans.
       </p>
 
@@ -150,7 +151,7 @@ import { modules } from "../data/modules";
     <div class="mx-auto max-w-6xl px-6">
       <div class="mb-12 text-center">
         <h2 class="text-3xl font-bold sm:text-4xl">
-          14+ games, one platform
+          {games.length} games, one platform
         </h2>
         <p class="mt-4 text-text-secondary">
           From trivia to relay races, there's something for every crowd.
@@ -311,7 +312,7 @@ import { modules } from "../data/modules";
               name="name"
               required
               placeholder="Your name"
-              class="w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-text-primary placeholder-text-muted outline-none transition-colors focus:border-red-brand/50 focus:ring-1 focus:ring-red-brand/25"
+              class="w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-text-primary placeholder-text-muted outline-none transition-colors focus:border-red-brand-light focus:ring-2 focus:ring-red-brand-light"
             />
           </div>
           <div>
@@ -322,7 +323,7 @@ import { modules } from "../data/modules";
               name="email"
               required
               placeholder="you@team.com"
-              class="w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-text-primary placeholder-text-muted outline-none transition-colors focus:border-red-brand/50 focus:ring-1 focus:ring-red-brand/25"
+              class="w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-text-primary placeholder-text-muted outline-none transition-colors focus:border-red-brand-light focus:ring-2 focus:ring-red-brand-light"
             />
           </div>
         </div>
@@ -334,7 +335,7 @@ import { modules } from "../data/modules";
             id="organization"
             name="organization"
             placeholder="Team or venue name"
-            class="w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-text-primary placeholder-text-muted outline-none transition-colors focus:border-red-brand/50 focus:ring-1 focus:ring-red-brand/25"
+            class="w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-text-primary placeholder-text-muted outline-none transition-colors focus:border-red-brand-light focus:ring-2 focus:ring-red-brand-light"
           />
         </div>
 
@@ -346,7 +347,7 @@ import { modules } from "../data/modules";
             required
             rows="4"
             placeholder="Tell us about your events, audience size, or what you're looking for..."
-            class="w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-text-primary placeholder-text-muted outline-none transition-colors focus:border-red-brand/50 focus:ring-1 focus:ring-red-brand/25"
+            class="w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-text-primary placeholder-text-muted outline-none transition-colors focus:border-red-brand-light focus:ring-2 focus:ring-red-brand-light"
           ></textarea>
         </div>
 
@@ -367,10 +368,13 @@ import { modules } from "../data/modules";
       <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
       <p class="mt-6 text-center text-sm text-text-muted">
-        Or email us directly at hello@watchparty.app
+        Or email us directly at{" "}
+        <a href="mailto:hello@watchparty.app" class="text-text-secondary underline underline-offset-4 transition-colors hover:text-text-primary">hello@watchparty.app</a>
       </p>
     </div>
   </section>
+
+  </main>
 
   <Footer />
 </Layout>
