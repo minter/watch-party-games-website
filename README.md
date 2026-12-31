@@ -4,7 +4,7 @@ Marketing site for [Watch Party Games](https://watchparty.app) — interactive e
 
 ## Stack
 
-- **Framework**: [Astro 6](https://astro.build) with [Tailwind CSS 4](https://tailwindcss.com)
+- **Framework**: [Astro 7](https://astro.build) with [Tailwind CSS 4](https://tailwindcss.com)
 - **Hosting**: GitHub Pages with GitHub Actions deploy
 - **Contact form**: DigitalOcean serverless function + Mailgun
 - **Domain**: watchparty.app
@@ -15,6 +15,7 @@ Marketing site for [Watch Party Games](https://watchparty.app) — interactive e
 npm install    # Install dependencies
 npm run dev    # Start dev server at localhost:4321
 npm run build  # Production build to ./dist/
+npm run check  # Type check
 npm run preview # Preview production build
 ```
 

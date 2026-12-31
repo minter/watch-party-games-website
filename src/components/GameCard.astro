@@ -4,10 +4,9 @@ interface Props {
   description: string;
   icon: string;
   slug?: string;
-  color?: string;
 }
 
-const { name, description, icon, slug, color = "red-brand" } = Astro.props;
+const { name, description, icon, slug } = Astro.props;
 const href = slug ? `/games/${slug}` : undefined;
 const Tag = href ? "a" : "div";
 ---

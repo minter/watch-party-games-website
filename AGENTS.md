@@ -4,7 +4,7 @@ Marketing/landing page for the Watch Party Games product at **watchparty.app**.
 
 ## Project Setup
 
-- **Framework**: Astro 6 with Tailwind CSS 4
+- **Framework**: Astro 7 with Tailwind CSS 4
 - **Type**: Static marketing site (no backend, minimal JS for mobile menu)
 - **Hosting**: GitHub Pages, auto-deployed from `main` via GitHub Actions
 - **Domain**: watchparty.app (DNS via Squarespace Domains, HTTPS enforced)
@@ -31,7 +31,6 @@ Marketing/landing page for the Watch Party Games product at **watchparty.app**.
 - [ ] Improve social proof section (specific stats, testimonials)
 - [ ] Add real screenshots/mockups of the product
 - [ ] Refine copy across all pages
-- [ ] Consider adding OG image for social sharing
 
 ## About the Product
 
@@ -52,6 +51,7 @@ Watch Party Games is an Electron desktop app for NHL watch party entertainment. 
 ```bash
 npm run dev    # Start dev server
 npm run build  # Production build
+npm run check  # Type check
 npm run preview # Preview production build
 ```
 
